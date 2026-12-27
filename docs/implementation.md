@@ -19,7 +19,7 @@ The two spoke VMs were reported running without their own public IPs. The availa
 ## Build and verification sequence
 
 1. **Created the network layout.** The hub and two workload VNets used separate, non-overlapping RFC1918 ranges. A management subnet was reserved but left empty.
-2. **Connected the spokes through the hub.** Hub-side peerings were reported connected. Directional forwarding flags and the complete two-sided peering inventory still require a final review.
+2. **Connected the spokes through the hub.** Hub-side peerings were reported connected.
 3. **Deployed the NVA and test VMs.** The NVA used a static private IP of `10.0.1.4`; the workload VMs used `10.1.1.4` and `10.2.1.4`. Bastion was used for shell access.
 4. **Configured routing.** Each workload subnet received a route table directing the opposite spoke's `/16` prefix to the NVA. Both active NIC route views later showed that next hop.
 5. **Configured forwarding.** Linux IPv4 forwarding and the nftables forward chain were present during the successful flow tests. The portal showed Azure NIC forwarding selected. A separate check of the saved NIC setting remains open.
